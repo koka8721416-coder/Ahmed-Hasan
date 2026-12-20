@@ -148,6 +148,228 @@ font-size:12px;
 background:#38bdf8;
 color:black;
 }
+
+/* ================= BANK OVERLAY ================= */
+.bank-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#eef5f0;
+z-index:9999;
+overflow-y:auto;
+display:none;
+padding:20px 10px;
+direction:rtl;
+}
+
+.bank-overlay.active{
+display:block;
+}
+
+/* BANK CONTAINER */
+.bank-container{
+max-width:900px;
+width:100%;
+background:#ffffff;
+border-radius:24px;
+box-shadow:0 10px 30px rgba(0,30,20,0.15);
+padding:30px 25px;
+margin:0 auto;
+color:#0a2e2a;
+}
+
+.bank-container h1{
+text-align:center;
+color:#1e4a4a;
+font-weight:700;
+font-size:2rem;
+margin-top:0;
+border-bottom:3px solid #2e8b7a;
+padding-bottom:10px;
+}
+
+.bank-container h2{
+color:#1e4a4a;
+margin-top:35px;
+border-right:6px solid #2e8b7a;
+padding-right:15px;
+font-size:1.5rem;
+}
+
+.question-box{
+background:#f9fdfb;
+border:1px solid #cde8e0;
+border-radius:16px;
+padding:18px 20px;
+margin-bottom:18px;
+transition:0.2s;
+box-shadow:0 2px 6px rgba(0,60,40,0.03);
+}
+
+.question-box:hover{
+border-color:#2e8b7a;
+background:#f6fcf9;
+}
+
+.question-text{
+font-weight:600;
+color:#0a2e2a;
+margin-bottom:12px;
+font-size:1.1rem;
+}
+
+.options{
+display:flex;
+flex-wrap:wrap;
+gap:10px 15px;
+margin-bottom:12px;
+}
+
+.option-btn{
+background:#ffffff;
+border:2px solid #b8d9d0;
+border-radius:40px;
+padding:8px 18px;
+font-size:0.95rem;
+color:#1a3b35;
+cursor:pointer;
+transition:0.15s;
+font-weight:500;
+flex:0 1 auto;
+}
+
+.option-btn:hover{
+background:#d7f0e9;
+border-color:#2e8b7a;
+}
+
+.option-btn.selected{
+background:#2e8b7a;
+border-color:#2e8b7a;
+color:white;
+}
+
+.feedback{
+margin-top:10px;
+font-weight:600;
+padding:8px 12px;
+border-radius:12px;
+font-size:0.95rem;
+display:none;
+}
+
+.feedback.correct{
+display:block;
+background:#d4edda;
+color:#0b5e2e;
+border-right:6px solid #1e8b4c;
+}
+
+.feedback.wrong{
+display:block;
+background:#f8d7da;
+color:#9b1c2c;
+border-right:6px solid #c0392b;
+}
+
+.tf-buttons{
+display:flex;
+gap:20px;
+margin:12px 0 8px;
+}
+
+.tf-btn{
+background:white;
+border:2px solid #b8d9d0;
+border-radius:40px;
+padding:10px 30px;
+font-size:1.1rem;
+font-weight:700;
+cursor:pointer;
+transition:0.15s;
+flex:0 0 auto;
+color:#1a3b35;
+}
+
+.tf-btn:hover{
+background:#d7f0e9;
+}
+
+.term-input-area{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+gap:15px;
+margin:10px 0;
+}
+
+.term-input{
+flex:1 1 250px;
+padding:12px 18px;
+border:2px solid #b8d9d0;
+border-radius:40px;
+font-size:1rem;
+outline:none;
+transition:0.15s;
+}
+
+.term-input:focus{
+border-color:#2e8b7a;
+box-shadow:0 0 0 3px rgba(46,139,122,0.2);
+}
+
+.check-btn{
+background:#2e8b7a;
+color:white;
+border:none;
+border-radius:40px;
+padding:12px 28px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.15s;
+white-space:nowrap;
+}
+
+.check-btn:hover{
+background:#1e6b5e;
+}
+
+.back-btn{
+background:#1e4a4a;
+color:white;
+border:none;
+border-radius:40px;
+padding:12px 28px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.15s;
+margin-bottom:15px;
+display:inline-block;
+}
+
+.back-btn:hover{
+background:#0b2e2a;
+}
+
+.footer-note{
+text-align:center;
+margin-top:30px;
+color:#5a7a72;
+font-size:0.9rem;
+border-top:1px dashed #b8d9d0;
+padding-top:18px;
+}
+
+@media (max-width:600px){
+.bank-container{padding:18px 12px;}
+.bank-container h1{font-size:1.5rem;}
+.option-btn{font-size:0.85rem;padding:6px 14px;}
+.tf-btn{padding:8px 18px;font-size:1rem;}
+}
 </style>
 </head>
 
@@ -205,6 +427,34 @@ color:black;
 </div>
 </div>
 
+<!-- ✅ الكارد الجديد: أحياء مائية -->
+<div class="card" onclick="openBank()">
+<div class="icon">🐟</div>
+<div class="card-title">أحياء مائية</div>
+<div class="submenu">
+<a href="javascript:void(0)" onclick="openBank()">بنك أسئلة الأحياء المائية</a>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= BANK OVERLAY ================= -->
+<div class="bank-overlay" id="bankOverlay">
+<div class="bank-container">
+<button class="back-btn" onclick="closeBank()">⬅ رجوع</button>
+<h1>📘 بنك أسئلة الأحياء المائية</h1>
+
+<h2>أولاً: أسئلة الاختيار من متعدد</h2>
+<div id="mcq-container"></div>
+
+<h2>ثانيًا: أسئلة الصواب والخطأ</h2>
+<div id="tf-container"></div>
+
+<h2>ثالثًا: أسئلة المصطلح العلمي</h2>
+<div id="term-container"></div>
+
+<div class="footer-note">✅ اختر الإجابة الصحيحة أو اكتب المصطلح ثم اضغط "تحقق"</div>
 </div>
 </div>
 
@@ -229,6 +479,18 @@ menu.style.maxHeight=null;
 card.classList.add("active");
 menu.style.maxHeight=menu.scrollHeight+"px";
 }
+}
+
+/* فتح بنك الأسئلة */
+function openBank(){
+document.getElementById("bankOverlay").classList.add("active");
+document.body.style.overflow="hidden";
+}
+
+/* قفل بنك الأسئلة */
+function closeBank(){
+document.getElementById("bankOverlay").classList.remove("active");
+document.body.style.overflow="auto";
 }
 
 /* TYPING */
@@ -287,6 +549,320 @@ draw();
 window.addEventListener("resize",()=>{
 canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
+});
+
+/* ==================== بيانات الاختيار من متعدد ==================== */
+const mcqData = [
+{ q: "النظام البيئي هو:", options: ["مجموعة كائنات فقط", "كائنات حية مع بيئتها غير الحية", "بيئة غير حية فقط", "أنواع مفترسة فقط"], correct: 1 },
+{ q: "أي مما يلي يُعد مثالاً على نظام بيئي بسيط يحتاج إلى رعاية بشرية؟", options: ["الغابة الاستوائية", "الشعب المرجانية", "حوض السمك المنزلي", "البحيرات المالحة"], correct: 2 },
+{ q: "تُسمى الكائنات التي تقوم بإعادة تدوير المواد الغذائية في البيئة بـ:", options: ["المنتجات", "المستهلكات", "المحلات", "المفترسات"], correct: 2 },
+{ q: "أصغر وحدة في مستويات التنظيم البيئي هي:", options: ["الجماعة السكانية", "الفرد", "المجتمع الحيوي", "البيوم"], correct: 1 },
+{ q: "مجموعة من الكائنات الحية من نفس النوع تعيش معًا في نفس الموطن تُسمى:", options: ["المجتمع الحيوي", "النظام البيئي", "الجماعة السكانية", "المحيط الحيوي"], correct: 2 },
+{ q: "جذع شجرة متحلل داخل الغابة يعيش فيه ديدان وفطريات يُعد مثالاً على:", options: ["البيوم", "الموطن الدقيق (Microhabitat)", "المحيط الحيوي", "السلسلة الغذائية"], correct: 1 },
+{ q: "الحيوانات التي تتغذى على كل من النباتات والحيوانات معًا تُسمى:", options: ["العواشب", "اللاحمات", "القوارت (Omnivores)", "المحلات"], correct: 2 },
+{ q: "من أمثلة النباتات المائية الكبيرة المغمورة كليًا في النظام البيئي للبركة:", options: ["اللوتس", "الهيدريلا (Hydrilla)", "الصبار", "المانغروف"], correct: 1 },
+{ q: "تُسمى الكائنات التي تعيش في قاع البركة وتقتات على بقايا المواد العضوية الميتة ب:", options: ["العوالق النباتية", "الكائنات المترممة أو الكانسة", "المنتجات الأولية", "الطفيليات"], correct: 1 },
+{ q: "العامل غير الحي الذي يحفّز الإزهار في النباتات ويساعد في تكوين فيتامين (د) وتنظيم هجرة الطيور هو:", options: ["التربة", "الضوء", "الرطوبة", "الرياح"], correct: 1 },
+{ q: "المادة العضوية الغنية الناتجة عن تحلل بقايا الكائنات الميتة والتي تحسّن خصوبة التربة تُسمى:", options: ["النترات", "الدبال (Humus)", "الأمونيا", "الكربوهيدرات"], correct: 1 },
+{ q: "الهرم البيئي الذي يكون دائمًا قائمًا ولا يمكن أن يكون مقلوبًا هو:", options: ["هرم الأعداد", "هرم الكتلة الحيوية", "هرم الطاقة", "هرم الكثافة"], correct: 2 },
+{ q: "يحصل كل مستوى غذائي في هرم الطاقة على ما يقارب كم من طاقة المستوى الذي يسبقه؟", options: ["50%", "25%", "10%", "90%"], correct: 2 },
+{ q: "ما المقصود بالمستوى الغذائي (Trophic Level)?", options: ["نوع من العلاقات التكافلية", "مرحلة انتقال الطاقة في السلسلة الغذائية", "وحدة قياس الكتلة", "نوع من التنوع الحيوي"], correct: 1 },
+{ q: "العلاقة بين النمل الأبيض والأوليات السوطية التي تهضم السليلوز في أمعانه مثال على:", options: ["التطفل", "التعايش", "التبادلية (Mutualism)", "التنافس"], correct: 2 },
+{ q: "العلاقة بين السمكة الماصة (الريمورا) وسمكة القرش مثال على:", options: ["التبادلية", "التعايش (Commensalism)", "التطفل", "الافتراس"], correct: 1 },
+{ q: "يُعد البلازموديوم (Plasmodium) المسبب لمرض الملاريا مثلاً على:", options: ["طفيلي خارجي", "طفيلي داخلي (Endoparasite)", "كائن منتج", "كائن متعايش"], correct: 1 },
+{ q: "تنافس الأسود والضباع على نفس الفريسة في السهول الإفريقية يُعرف ب:", options: ["التنافس داخل النوع", "التنافس بين الأنواع (Inter-Specific)", "التبادلية", "التطفل"], correct: 1 },
+{ q: "العملية التي تتحول فيها جزيئات النيتروجين الجوي إلى نترات بواسطة البكتيريا أو البرق تُسمى:", options: ["نزع النيتروجين", "تثبيت النيتروجين", "التكاثف", "النتح"], correct: 1 },
+{ q: "البكتيريا التي تعيد النيتروجين الحر (N₂) من التربة إلى الغلاف الجوي هي:", options: ["بكتيريا النترجة", "بكتيريا تثبيت النيتروجين", "بكتيريا نزع النيتروجين", "الطحالب الخضراء المزرقة"], correct: 2 },
+{ q: "العملية التي تعيد بها النباتات جزءاً من الماء إلى الجو عبر أوراقها تُسمى:", options: ["التكاثف", "الهطول", "النتح (Transpiration)", "التسرب"], correct: 2 },
+{ q: "تُعد درجة حرارة pH = 2°C أو درجة حموضة (بيئة قاسية) مثالاً على:", options: ["بيئة معتدلة", "بيئة قارية", "بيئة متطرفة / قاسية", "بيئة مائية عذبة"], correct: 2 },
+{ q: "الكائنات التي تستطيع العيش في الظروف القاسية تُسمى:", options: ["كائنات متطفلة", "كائنات غازية", "كائنات كائسة", "كائنات محبة للظروف القاسية (Extremophiles)"], correct: 3 },
+{ q: "أي البيئات التالية تُعد الأقل قابلية لدعم الحياة؟", options: ["الصحارى", "الغابات", "الشعب المرجانية", "البحيرات"], correct: 0 },
+{ q: "من أهم طرق تكيف الحيوانات في المناطق القطبية:", options: ["امتلاك جلد رقيق", "وجود طبقات سميكة من الدهون والفراء", "أرجل قصيرة", "جلد خال من الشعر"], correct: 1 },
+{ q: "التكيف الرئيسي للنباتات الصحراوية مثل الصبار هو:", options: ["زيادة عدد الأوراق", "امتلاك أوراق عريضة", "تقليل النتح عبر تحويل الأوراق إلى أشواك", "تخزين الأملاح"], correct: 2 },
+{ q: "يمكن الجمل من النجاة أسبوعًا بدون ماء وطعام:", options: ["تخزين الدهون في السنام وانخفاض التعرق", "سرعة الأيض", "صغر الحجم", "وجود الخياشيم"], correct: 0 },
+{ q: "يُعْرَف النوع (Species) بأنه أكبر مجموعة من الكائنات يمكن لأفرادها:", options: ["العيش في مكان واحد فقط", "التكاثر وإنتاج نسل خصب بصورة طبيعية", "إنتاج غذائها", "الهجرة لمسافات طويلة"], correct: 1 },
+{ q: "الأنواع واسعة الحيز البيئي والقادرة على التكيف مع بيئات وأغذية متنوعة تُسمى:", options: ["متخصصة", "استوائية", "عامة (Generalists)", "متطفلة"], correct: 2 },
+{ q: "تعتمد الأنواع المتخصصة (Specialists) على:", options: ["غذاء محدد أو بيئة محددة جدًا", "غذاء متنوع", "هجرة موسمية", "مفترسات قوية"], correct: 0 },
+{ q: "الباندا العملاقة في الصين مثال على:", options: ["نوع غازي", "نوع عام", "نوع متخصص", "نوع محلل"], correct: 2 },
+{ q: "سمندل النمر الذي يتكاثر فقط في البرك الخالية من الأسماك يُعد مثلاً على:", options: ["انتقائية الموائل والتخصص البيئي", "التعايش", "التطفل", "التنافس"], correct: 0 },
+{ q: "أي العوامل التالية الأقل تأثيرًا سلبًا على بقاء الأنواع المتخصصة؟", options: ["فقدان الموطن", "تغير مفاجئ في المناخ", "وفرة الغذاء الخاص بها", "انتشار الأنواع الغازية"], correct: 2 },
+{ q: "الأنواع التي تحافظ على توازن النظام البيئي بقوة رغم قلة عددها تُسمى:", options: ["السائدة", "الأساسية", "المفتاحية / المحورية (Keystone)", "المحللة"], correct: 2 },
+{ q: "النحل مثال على نوع مفتاحي لأن له دورًا أساسيًا في:", options: ["التطفل", "الافتراس", "البناء الضوئي", "التلقيح"], correct: 3 },
+{ q: "أي مما يلي يسبب 'انفجارًا في أعداد نوع معين' واختلالاً في التنوع الحيوي؟", options: ["زيادة الافتراس", "إزالة النوع المفتاحي", "ثبات المناخ", "زيادة التنوع"], correct: 1 },
+{ q: "الأنواع التي تعمل كأجهزة إنذار مبكر للتلوث تُسمى:", options: ["المفترسة", "الاستوائية", "المستوطنة", "الدالة / المؤشرة (Indicator)"], correct: 3 },
+{ q: "وجود أسماك التروت (Trout) في الأنهار يُعد دليلاً على:", options: ["تلوث شديد", "قلة الأكسجين", "ماء بارد ونظيف وغني بالأكسجين", "ملوحة مرتفعة"], correct: 2 },
+{ q: "الأنواع التي تنشئ موائل لكائنات أخرى وتُعرف بالمهندسين البيئيين (مثل المانغروف والفيلة) تُسمى:", options: ["المنتجة", "المؤسسة / الداعمة (Foundation)", "الغازية", "الطفيلية"], correct: 1 },
+{ q: "الأنواع التي تنتشر بسرعة في بيئة جديدة وتزاحم الأنواع المحلية تسمى:", options: ["مفتاحية", "غازية / دخيلة", "مستوطة", "متخصصة"], correct: 1 },
+{ q: "أحد أمثلة الأنواع الغازية في المياه العذبة في مصر هو:", options: ["المرجان الأحمر", "ورد النيل", "البلطي النيلي", "العقرب الأصفر"], correct: 1 },
+{ q: "الأنواع التي توجد طبيعيًا فقط في منطقة جغرافية محددة تسمى:", options: ["مستوطة", "مهاجرة", "غازية", "مفتاحية"], correct: 0 },
+{ q: "أعلى مستويات التنوع الحيوي على اليابسة توجد في:", options: ["الصحارى", "الغابات الاستوائية المطيرة", "البحيرات", "القطب الجنوبي"], correct: 1 },
+{ q: "تحتوي الغابات الاستوائية المطيرة على:", options: ["نصف أنواع الكائنات الحية في العالم تقريبًا", "ثلث الأنواع فقط", "أنواع قليلة", "الثدييات فقط"], correct: 0 },
+{ q: "من أسباب غنى الشعب المرجانية بالأحياء:", options: ["نقص الضوء وبرودة المياه", "صفاء المياه وعلاقة التكافل مع الطحالب", "غياب العلاقات التكافلية", "الحموضة العالية"], correct: 1 },
+{ q: "أكبر نظام شعب مرجانية في العالم هو:", options: ["الحاجز السعودي", "شعاب البحر الأحمر", "الحاجز المرجاني العظيم في أستراليا", "الشعاب الكاريبية"], correct: 2 },
+{ q: "المناطق التي يلتقي فيها الماء العذب مع الماء المالح مثل مصبات الأنهار تُسمى:", options: ["المياه العذبة", "المياه الجوفية", "المياه المختلطة", "القمم الجليدية"], correct: 2 },
+{ q: "من أمثلة الأسماك الغضروفية:", options: ["البلطي والسردين", "القرش والشفنين", "القرموط والتونة", "السلمون والماكريل"], correct: 1 },
+{ q: "العضو الذي يساعد الأسماك على الإحساس بالذبذبات المائية هو:", options: ["المثانة الهوائية", "الخياشيم", "الخط الجانبي", "الحراشف"], correct: 2 },
+{ q: "من أمثلة الرخويات المائية التي تُفرز لؤلؤاً طبيعياً دفاعاً ضد الأجسام الغريبة:", options: ["بلح البحر", "المحار", "البزاق البحري", "قنفذ البحر"], correct: 1 }
+];
+
+/* ==================== بيانات الصواب والخطأ ==================== */
+const tfData = [
+{ statement: "الأنواع المتخصصة أكثر قابلية للانقراض من الأنواع العامة.", correct: true },
+{ statement: "تخزن الجمال الماء مباشرةً في السنام.", correct: false, explanation: "تخزن الدهون كمصدر للطاقة والماء" },
+{ statement: "تتميز الصحارى بضعف شديد في نشاط التحلل العضوي.", correct: true },
+{ statement: "الدب القطبي من الأنواع العامة (Generalists).", correct: false, explanation: "نوع متخصص في البيئة القطبية" },
+{ statement: "تعتمد الشعاب المرجانية على الطحالب التكافلية في عملية التمثيل الضوئي.", correct: true },
+{ statement: "تُعد الطيور من أوضح الأنواع الدالة على تدهور الموائل والتلوث.", correct: true },
+{ statement: "يمكن الاستغناء عن الأنواع المفتاحية دون تأثير كبير على النظام البيئي.", correct: false, explanation: "اختفاؤها يؤدي لانهيار التوازن البيئي" },
+{ statement: "الغابات الاستوائية هي أقل البيئات من حيث التنوع الحيوي.", correct: false, explanation: "أعلاها تنوعًا حيويًا" },
+{ statement: "ورد النيل نوع مستوطن طبيعيًا في مصر.", correct: false, explanation: "نوع دخيل/غاز" },
+{ statement: "تغيّر الأنواع المؤسسة (Foundation species) شكل المجتمع البيئي وتنشئ الموائل لغيرها.", correct: true },
+{ statement: "النحل نوع متخصص يتغذى على نوع واحد فقط من الأزهار.", correct: false },
+{ statement: "الضفادع حساسة لتغيرات البيئة المائية.", correct: true },
+{ statement: "البرك التي تحتوي على الأسماك مناسبة لتكاثر سمندل النمر.", correct: false, explanation: "يتكاثر فقط في البرك الخالية من الأسماك" },
+{ statement: "الارتفاع الشديد والمفرط في درجات الحرارة يقلل من التنوع البيولوجي.", correct: true },
+{ statement: "الماموث من الأنواع المنقرضة.", correct: true },
+{ statement: "يمكن تقييم جودة ونقاء الماء باستخدام أسماك التروت (Trout).", correct: true },
+{ statement: "تستطيع جميع الكائنات الحية العيش في البيئات شديدة الملوحة.", correct: false },
+{ statement: "البيئة القطبية فقيرة بالأنواع الحية.", correct: true },
+{ statement: "أوراق النباتات الصحراوية كبيرة لزيادة معدل التبخر.", correct: false, explanation: "متحورة لأشواك لتقليل فقد الماء" },
+{ statement: "الكائنات القادرة على العيش في البيئات القاسية قليلة جدًا مقارنة بالبيئات المعتدلة.", correct: true },
+{ statement: "تستطيع الأنواع المتخصصة التكيف بسهولة مع التغيرات البيئية المفاجئة.", correct: false },
+{ statement: "قد تكون الأنواع المفتاحية صغيرة الحجم لكن تأثيرها البيئي كبير جدًا.", correct: true },
+{ statement: "الأنواع الدخيلة/الغازية ضارة دائمًا في كل البيئات دون استثناء.", correct: false, explanation: "قد تكون محايدة في بعض الحالات" },
+{ statement: "التنوع الحيوي في القطبين أعلى منه في المناطق الاستوائية.", correct: false },
+{ statement: "وجود أو اختفاء طيور معينة يُعد مؤشرًا على تدهور الموائل.", correct: true },
+{ statement: "يؤدي التنافس دائمًا إلى انقراض أحد النوعين المتنافسين.", correct: false, explanation: "قد يحدث تقاسم للنيتش البيئي" },
+{ statement: "كان عمال مناجم الفحم يستخدمون طائر الكناري كنوع دال لاكتشاف الغازات السامة.", correct: true },
+{ statement: "الأنواع المستوطنة غالبًا ما تكون واسعة الانتشار جغرافيًا.", correct: false, explanation: "نطاقها الجغرافي ضيق" },
+{ statement: "تمتلك الحيوانات العامة التغذية (Generalists) مرونة غذائية عالية.", correct: true },
+{ statement: "إزالة أحد المفترسات العليا لا يؤثر على النظام البيئي.", correct: false, explanation: "يسبب خلالًا في السلسلة الغذائية" },
+{ statement: "المحيط الحيوي (Biosphere) هو المجموع الكلي لجميع النظم البيئية على سطح الأرض.", correct: true },
+{ statement: "تُعد النباتات الخضراء والطحالب من الكائنات غير ذاتية التغذية.", correct: false, explanation: "كائنات ذاتية التغذية" },
+{ statement: "في النظام البيئي للبركة، تحتل الأسماك جميع مستويات المستهلكين (الأولية والثانوية والثالثية).", correct: true },
+{ statement: "تتأثر الحيوانات المائية بتغيرات درجة الحرارة أكثر من الحيوانات البرية.", correct: false, explanation: "البرية أكثر تأثرًا لأن الماء يثبت الحرارة" },
+{ statement: "يؤدي ارتفاع الرطوبة في الهواء إلى زيادة معدل النتح والتبخر.", correct: false, explanation: "يقلل من النتح والتبخر" },
+{ statement: "تمثل الشبكة الغذائية صورة أكثر واقعية للعلاقات الغذائية من سلسلة الغذاء.", correct: true },
+{ statement: "قد يكون هرم الكتلة الحيوية مقلوبًا في الأنظمة البيئية المائية.", correct: true },
+{ statement: "يمكن أن يكون هرم الطاقة مقلوبًا في البحيرات والمحيطات.", correct: false, explanation: "دائمًا قائم" },
+{ statement: "أدى إدخال الأرانب إلى أستراليا إلى اختلال بيئي كبير بسبب غياب مفترساتها الطبيعية.", correct: true },
+{ statement: "يُعد البعوض والعلق من أمثلة الطفيليات الداخلية (Endoparasites).", correct: false, explanation: "طفيليات خارجية (Ectoparasites)" },
+{ statement: "في الحوض المائي المنزلي (Aquarium)، تلعب المحلات دورًا رئيسيًا في تحليل الكائنات الميتة.", correct: false, explanation: "لا يُسمح بتحللها حفاظًا على نظافة الحوض ومنع نقص الأكسجين" },
+{ statement: "يُشكل النيتروجين الجوي حوالي 78% من الغلاف الجوي وتستطيع النباتات امتصاصه مباشرةً.", correct: false, explanation: "غير قابل للاستخدام المباشر" },
+{ statement: "تعمل عمليتا البناء الضوئي والتنفس معًا على استمرار دورة الكربون والأكسجين في الطبيعة.", correct: true },
+{ statement: "تقوم السيقان الخضراء العصارية في نبات الصبار بعملية التمثيل الضوئي بدلاً من الأوراق.", correct: true },
+{ statement: "يُغطي الحاجز المرجاني العظيم نحو 0.1% فقط من مساحة المحيطات ويضم حوالي 8% من أنواع الأسماك في العالم.", correct: true },
+{ statement: "يُعد وجود بلح البحر في المياه مؤشرًا بيولوجيا على نظافة الماء.", correct: true },
+{ statement: "يُعد الحوت الأزرق أكبر حيوان على وجه الأرض، ويتنفس الأكسجين الذائب في الماء بواسطة الخياشيم.", correct: false, explanation: "يتنفس الهواء الجوي عبر الفتحات التنفسية" },
+{ statement: "تمتلك الديدان المفلطحة مثل البلاناريا جسمًا مقسمًا إلى حلقات.", correct: false, explanation: "جسمها رفيع ومسطح، أما المقسم لحلقات فهو الديدان الحلقية" },
+{ statement: "تتحرك شوكيات الجلد مثل نجم البحر وقنفذ البحر بوساطة الأقدام الأنبوبية.", correct: true },
+{ statement: "تستطيع بعض الأسماك مثل سمك الأناباس التنفس خارج الماء لفترة قصيرة.", correct: true }
+];
+
+/* ==================== بيانات المصطلح العلمي ==================== */
+const termData = [
+{ definition: "دراسة العلاقات بين الكائنات الحية وبيئتها الفيزيائية.", answer: "علم البيئة (Ecology)" },
+{ definition: "أصغر وحدة في مستويات التنظيم البيئي، ويُقصد بها كائن حي واحد قادر على القيام بجميع الوظائف الحيوية.", answer: "الفرد (Organism)" },
+{ definition: "مجموعة من الكائنات الحية من نفس النوع تعيش معًا في نفس الموطن.", answer: "الجماعة السكانية (Population)" },
+{ definition: "اتحاد جماعات سكانية لاثنين أو أكثر من الأنواع المختلفة التي تشغل نفس المنطقة الجغرافية في نفس الوقت.", answer: "المجتمع الحيوي (Community)" },
+{ definition: "موطن صغير داخل موطن آخر يتميز بخصائص فريدة تتيح ظهور تنوعات جديدة من الحياة (مثل جذع شجرة متحلل).", answer: "الموطن الدقيق (Microhabitat)" },
+{ definition: "منطقة جغرافية محددة تتميز بمناخ ونباتات وحياة حيوانية معينة.", answer: "البيوم (Biome)" },
+{ definition: "المجموع الكلي لجميع النظم البيئية على سطح الأرض.", answer: "المحيط الحيوي (Biosphere)" },
+{ definition: "كائنات حية تصنع غذاءها بنفسها من الماء وثاني أكسيد الكربون باستخدام ضوء الشمس.", answer: "المنتجون / ذاتية التغذية (Producers / Autotrophs)" },
+{ definition: "الحيوانات التي تتغذى على كل من النباتات والحيوانات معًا (مثل الإنسان والدببة).", answer: "القوارت (Omnivores)" },
+{ definition: "نباتات مائية جزئية كبيرة الحجم تنمو داخل المياه أو على سطحها مثل الهيدريلا واللوتس.", answer: "الماكروفايت / النباتات الكبيرة (Macrophytes)" },
+{ definition: "كائنات نباتية مجهرية تطفو في الماء وتقوم بالبناء الضوئي وتشكل قاعدة السلسلة الغذائية المائية.", answer: "العوالق النباتية (Phytoplanktons)" },
+{ definition: "كائنات تعيش في قاع البركة وتقتات على بقايا الكائنات الميتة والمواد العضوية المتساقطة.", answer: "الكائنات المترمّمة / الكانسة (Scavengers / Detritivores)" },
+{ definition: "العوامل الفيزيائية والكيميائية المحيطة بالكائنات الحية والتي تؤثر في حياتها وتوزيعها.", answer: "العوامل غير الحية (Abiotic Factors)" },
+{ definition: "مادة عضوية غنية ناتجة عن تحلل بقايا النباتات والحيوانات الميتة تعمل على تحسين خصوبة التربة.", answer: "الدبال (Humus)" },
+{ definition: "عملية فقدان الماء على هيئة بخار من أوراق النباتات إلى الهواء الجوي.", answer: "النتح (Transpiration)" },
+{ definition: "حالة سكون تدخل فيها بعض الثدييات والطيور خلال فصل الشتاء لتجنب البرودة الشديدة.", answer: "البيات الشتوي (Hibernation)" },
+{ definition: "مسار واحد تنتقل فيه الطاقة والغذاء من مستوى غذائي إلى آخر عن طريق الأكل أو الافتراس.", answer: "سلسلة الغذاء (Food Chain)" },
+{ definition: "نظام مترابط يضم العديد من سلاسل الغذاء المتداخلة داخل المجتمع البيئي.", answer: "الشبكة الغذائية (Food Web)" },
+{ definition: "هرم بيئي يكون دائمًا قائمًا ولا يمكن أن يكون مقلوبًا لأن الطاقة تتناقص تدريجيًا بالصعود لأعلى.", answer: "هرم الطاقة (Pyramid of Energy)" },
+{ definition: "علاقة حيوية بين كائنين من نوعين مختلفين يستفيد فيها كلاهما من العيش معًا (مثل النحل والأزهار).", answer: "التبادلية (Mutualism)" },
+{ definition: "علاقة حيوية يستفيد فيها أحد الكائنين بينما لا يتأثر الآخر لا بالنفع ولا بالضرر (مثل سمكة الريمورا والقرش).", answer: "التعايش (Commensalism)" },
+{ definition: "طفيلي يعيش داخل جسم العائل ويتغذى عليه مسببًا له الضرر (مثل البلازموديوم المسبب للملاريا).", answer: "الطفيلي الداخلي (Endoparasite)" },
+{ definition: "التنافس الذي يحدث بين أفراد من نفس النوع على الموارد مثل الغذاء أو شريك التزاوج.", answer: "التنافس داخل النوع (Intra-Specific Competition)" }
+];
+
+/* ==================== بناء واجهة الاختيار من متعدد ==================== */
+const mcqContainer = document.getElementById('mcq-container');
+mcqData.forEach((item, idx) => {
+const box = document.createElement('div');
+box.className = 'question-box';
+box.dataset.index = idx;
+box.dataset.answered = 'false';
+
+const qText = document.createElement('div');
+qText.className = 'question-text';
+qText.textContent = `${idx + 1}. ${item.q}`;
+box.appendChild(qText);
+
+const optionsDiv = document.createElement('div');
+optionsDiv.className = 'options';
+item.options.forEach((opt, optIdx) => {
+const btn = document.createElement('button');
+btn.className = 'option-btn';
+btn.textContent = opt;
+btn.dataset.optIndex = optIdx;
+btn.addEventListener('click', function() {
+if (box.dataset.answered === 'true') return;
+optionsDiv.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+this.classList.add('selected');
+const selectedIdx = parseInt(this.dataset.optIndex);
+const isCorrect = selectedIdx === item.correct;
+const feedback = box.querySelector('.feedback');
+if (isCorrect) {
+feedback.className = 'feedback correct';
+feedback.textContent = '✅ صح';
+} else {
+feedback.className = 'feedback wrong';
+const correctText = item.options[item.correct];
+feedback.textContent = `❌ غلط — الإجابة الصحيحة: ${correctText}`;
+}
+box.dataset.answered = 'true';
+});
+optionsDiv.appendChild(btn);
+});
+box.appendChild(optionsDiv);
+
+const feedback = document.createElement('div');
+feedback.className = 'feedback';
+box.appendChild(feedback);
+
+mcqContainer.appendChild(box);
+});
+
+/* ==================== بناء واجهة الصواب والخطأ ==================== */
+const tfContainer = document.getElementById('tf-container');
+tfData.forEach((item, idx) => {
+const box = document.createElement('div');
+box.className = 'question-box';
+box.dataset.index = idx;
+box.dataset.answered = 'false';
+
+const qText = document.createElement('div');
+qText.className = 'question-text';
+qText.textContent = `${idx + 1}. ${item.statement}`;
+box.appendChild(qText);
+
+const btnGroup = document.createElement('div');
+btnGroup.className = 'tf-buttons';
+
+const trueBtn = document.createElement('button');
+trueBtn.className = 'tf-btn';
+trueBtn.textContent = '✔ صواب';
+trueBtn.dataset.value = 'true';
+
+const falseBtn = document.createElement('button');
+falseBtn.className = 'tf-btn';
+falseBtn.textContent = '✘ خطأ';
+falseBtn.dataset.value = 'false';
+
+btnGroup.appendChild(trueBtn);
+btnGroup.appendChild(falseBtn);
+box.appendChild(btnGroup);
+
+const feedback = document.createElement('div');
+feedback.className = 'feedback';
+box.appendChild(feedback);
+
+const handleAnswer = (selectedValue) => {
+if (box.dataset.answered === 'true') return;
+const isCorrect = (selectedValue === 'true' && item.correct === true) || (selectedValue === 'false' && item.correct === false);
+if (isCorrect) {
+feedback.className = 'feedback correct';
+feedback.textContent = '✅ صح';
+} else {
+feedback.className = 'feedback wrong';
+let msg = '❌ غلط';
+if (item.explanation) {
+msg += ` — ${item.explanation}`;
+} else {
+msg += ` — الإجابة الصحيحة: ${item.correct ? 'صواب' : 'خطأ'}`;
+}
+feedback.textContent = msg;
+}
+box.dataset.answered = 'true';
+trueBtn.disabled = true;
+falseBtn.disabled = true;
+trueBtn.style.opacity = '0.7';
+falseBtn.style.opacity = '0.7';
+};
+
+trueBtn.addEventListener('click', () => handleAnswer('true'));
+falseBtn.addEventListener('click', () => handleAnswer('false'));
+
+tfContainer.appendChild(box);
+});
+
+/* ==================== بناء واجهة المصطلح العلمي ==================== */
+const termContainer = document.getElementById('term-container');
+termData.forEach((item, idx) => {
+const box = document.createElement('div');
+box.className = 'question-box';
+box.dataset.index = idx;
+box.dataset.answered = 'false';
+
+const qText = document.createElement('div');
+qText.className = 'question-text';
+qText.textContent = `${idx + 1}. ${item.definition}`;
+box.appendChild(qText);
+
+const inputArea = document.createElement('div');
+inputArea.className = 'term-input-area';
+
+const input = document.createElement('input');
+input.type = 'text';
+input.className = 'term-input';
+input.placeholder = 'اكتب المصطلح العلمي...';
+
+const checkBtn = document.createElement('button');
+checkBtn.className = 'check-btn';
+checkBtn.textContent = 'تحقق';
+
+inputArea.appendChild(input);
+inputArea.appendChild(checkBtn);
+box.appendChild(inputArea);
+
+const feedback = document.createElement('div');
+feedback.className = 'feedback';
+box.appendChild(feedback);
+
+checkBtn.addEventListener('click', function() {
+if (box.dataset.answered === 'true') return;
+const userAnswer = input.value.trim();
+if (!userAnswer) {
+feedback.className = 'feedback wrong';
+feedback.textContent = '❌ الرجاء كتابة إجابة أولاً';
+return;
+}
+const normalize = (s) => {
+return s.replace(/[\(\)\[\]\{\}]/g, '')
+.replace(/\s+/g, ' ')
+.replace(/[أإآ]/g, 'ا')
+.replace(/ة/g, 'ه')
+.replace(/ى/g, 'ي')
+.trim();
+};
+const userNorm = normalize(userAnswer);
+const correctNorm = normalize(item.answer);
+const isCorrect = userNorm === correctNorm || userNorm.includes(correctNorm) || correctNorm.includes(userNorm);
+if (isCorrect) {
+feedback.className = 'feedback correct';
+feedback.textContent = '✅ صح';
+} else {
+feedback.className = 'feedback wrong';
+feedback.textContent = `❌ غلط — الإجابة الصحيحة: ${item.answer}`;
+}
+box.dataset.answered = 'true';
+input.disabled = true;
+checkBtn.disabled = true;
+checkBtn.style.opacity = '0.7';
+});
+
+termContainer.appendChild(box);
 });
 
 </script>
