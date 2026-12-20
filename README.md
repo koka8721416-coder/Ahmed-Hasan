@@ -427,12 +427,13 @@ padding-top:18px;
 </div>
 </div>
 
-<!-- ✅ الكارد الجديد: تالته جيو الترم الاول أحياء مائية -->
-<div class="card" onclick="openBank()">
+<!-- ✅ كارد أحياء مائية مع رابط سابق أحياء مائية -->
+<div class="card" onclick="toggle(this)">
 <div class="icon">🐟</div>
 <div class="card-title">أحياء مائية</div>
 <div class="submenu">
-<a href="javascript:void(0)" onclick="openBank()">بنك أسئلة الأحياء المائية</a>
+<a href="javascript:void(0)" onclick="openBank();event.stopPropagation();">📗 بنك أسئلة الأحياء المائية</a>
+<a href="javascript:void(0)" onclick="openPrevExam();event.stopPropagation();">📘 سابق أحياء مائية</a>
 </div>
 </div>
 
@@ -491,6 +492,154 @@ document.body.style.overflow="hidden";
 function closeBank(){
 document.getElementById("bankOverlay").classList.remove("active");
 document.body.style.overflow="auto";
+}
+
+/* ================= فتح الامتحان السابق (أحياء بيئية وبيئة) في نافذة جديدة ================= */
+function openPrevExam(){
+const newWindow = window.open('', '_blank');
+newWindow.document.open();
+newWindow.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان أحياء بيئية وبيئة - جامعة سوهاج</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #2c3e50; }
+        .header-info { text-align: center; background: #e8f4f8; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-weight: bold; }
+        .section-title { background-color: #34495e; color: white; padding: 10px; border-radius: 5px; margin-top: 30px; margin-bottom: 15px; }
+        .question { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+        .question-text { font-weight: bold; margin-bottom: 10px; font-size: 1.1em; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; padding: 5px; border-radius: 4px; transition: background 0.2s; }
+        .options label:hover { background-color: #f0f0f0; }
+        input[type="radio"] { margin-left: 10px; }
+        .true-false-options { display: flex; gap: 20px; }
+        .essay-answer { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; resize: vertical; min-height: 60px; margin-top: 10px; display: none; }
+        .model-answer { display: none; background-color: #e8f8f5; border-right: 5px solid #1abc9c; padding: 10px; margin-top: 10px; border-radius: 4px; font-size: 0.95em; }
+        .feedback { margin-top: 10px; font-weight: bold; display: none; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #c0392b; }
+        .btn-submit { display: block; width: 100%; padding: 15px; background-color: #2980b9; color: white; border: none; border-radius: 8px; font-size: 1.2em; cursor: pointer; margin-top: 30px; transition: background 0.3s; }
+        .btn-submit:hover { background-color: #1c5980; }
+        .result-box { display: none; text-align: center; font-size: 1.5em; font-weight: bold; margin-top: 20px; padding: 20px; border-radius: 8px; background-color: #fcf3cf; border: 2px solid #f1c40f; }
+        .correct-answer { background-color: #d4edda !important; border: 1px solid #c3e6cb; }
+        .wrong-answer { background-color: #f8d7da !important; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>امتحان مادة أحياء بيئية وبيئة</h1>
+    <div class="header-info">جامعة سوهاج - كلية العلوم<br>الفصل الدراسي الأول 2024-2025 | الزمن: 2 ساعات | الدرجة: 70</div>
+    <form id="examForm">
+        <div class="section-title">السؤال الأول: اختر الإجابة الصحيحة (30 درجة)</div>
+        <div id="mcq-section"></div>
+        <div class="section-title">السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة أو (✗) أمام الخاطئة (20 درجة)</div>
+        <div id="tf-section"></div>
+        <div class="section-title">السؤال الثالث: أجب عن الأسئلة الآتية (20 درجة)</div>
+        <div id="essay-section"></div>
+        <button type="button" class="btn-submit" onclick="checkExam()">تصحيح الامتحان وعرض النتيجة</button>
+        <div id="resultBox" class="result-box"></div>
+    </form>
+</div>
+<script>
+    const mcqs = [
+        { q: "1) التكيف الرئيسي للنباتات الصحراوية هو:", options: ["أ) زيادة عدد الأوراق", "ب) امتلاك جذور سطحية", "ج) تقليل النتح عبر تحويل الأوراق إلى أشواك", "د) تخزين الأملاح"], answer: 2 },
+        { q: "2) الأنواع التي تعيش لفترات قصيرة في التربة تسمى:", options: ["أ) المفترسة", "ب) الاستوائية", "ج) الاستيطانية", "د) المؤشرة"], answer: 2 },
+        { q: "3) أعلى مستويات التنوع الحيوي توجد في:", options: ["أ) الغابات الاستوائية", "ب) الشعاب المرجانية", "ج) البحيرات", "د) القطب الجنوبي"], answer: 0 },
+        { q: "4) أي مما يلي يعد مثالاً على نظام بيئي بسيط؟", options: ["أ) الغابة الاستوائية", "ب) الشعاب المرجانية", "ج) حوض السمك المنزلي", "د) البحيرات المالحة"], answer: 2 },
+        { q: "5) تسمى الكائنات التي تقوم بإعادة تدوير المواد في البيئة بـ:", options: ["أ) المحللات", "ب) المستهلكات", "ج) المحللات (أو المفترسات حسب صياغة الامتحان)", "د) المفترسات"], answer: 0 },
+        { q: "6) تعتمد الأنواع المتخصصة على:", options: ["أ) غذاء واحد أو بيئة واحدة", "ب) غذاء متنوع", "ج) هجرة موسمية", "د) مفترسات قوية"], answer: 0 },
+        { q: "7) الأنواع التي تنتشر بسرعة وتزداد أعدادها محلياً:", options: ["أ) مفتاحية", "ب) غازية", "ج) مستوطنة", "د) متخصصة"], answer: 1 },
+        { q: "8) أي الأنواع التالية يعد نوعاً مفتاحياً؟", options: ["أ) الجراد", "ب) الفطر", "ج) النحل", "د) البهام"], answer: 2 },
+        { q: "9) وجود سمك التاوروت في الأنهار يعد دليلاً على:", options: ["أ) تلوث شديد", "ب) قلة الأكسجين", "ج) ماء بارد ونظيف", "د) ملوحة مرتفعة"], answer: 2 },
+        { q: "10) من أمثلة الأنواع الغازية في المياه العذبة:", options: ["أ) الشعاب المرجانية", "ب) ورد النيل", "ج) التوتية", "د) الأخطبوط"], answer: 1 },
+        { q: "11) أي من التالي يسبب 'انفجاراً في أعداد نوع معين'؟", options: ["أ) زيادة الافتراس", "ب) إزالة النوع المفتاحي", "ج) ثبات المناخ", "د) زيادة التنوع"], answer: 1 },
+        { q: "12) السلاحف الذي يتكاثر فقط في البرك الخالية من الأسماك هو مثال على:", options: ["أ) النوع المفتاحي", "ب) تعايش", "ج) استيطان", "د) افتراس"], answer: 0 },
+        { q: "13) تعد درجة حرارة 113°C و pH 2 مثالاً على:", options: ["أ) بيئة معتدلة", "ب) بيئة قارية", "ج) بيئة متطرفة", "د) بيئة مائية"], answer: 2 },
+        { q: "14) تتميز الغابات الاستوائية بارتفاع التنوع الحيوي بسبب:", options: ["أ) قلة الأمطار", "ب) البرودة الشديدة", "ج) ثبات الظروف المناخية", "د) انخفاض الإنتاجية الأولية"], answer: 2 },
+        { q: "15) ما المقصود بالمستوى الغذائي (Trophic Level)؟", options: ["أ) نوع من العلاقات التكافلية", "ب) مرحلة انتقال الطاقة في السلسلة الغذائية", "ج) وحدة القياس البيئية", "د) نوع من التنوع الحيوي"], answer: 1 }
+    ];
+    const tfs = [
+        { q: "1) المتخصصون أكثر قابلية للانقراض من الأنواع العامة.", answer: true },
+        { q: "2) الطيور من أوضح الأنواع الدالة على التلوث.", answer: true },
+        { q: "3) الأنواع المفتاحية يمكن الاستغناء عنها دون تأثير كبير.", answer: false },
+        { q: "4) الأنواع الأساسية تغيّر شكل المجتمع البيئي.", answer: true },
+        { q: "5) البرك التي تحتوي على الأسماك مناسبة لتكاثر السلمندر.", answer: false },
+        { q: "6) الكائنات المتطرفة قليلة جداً في التنوع.", answer: true },
+        { q: "7) إزالة أحد المفترسات لا يؤثر على النظام البيئي.", answer: false },
+        { q: "8) التنوع الحيوي في القطبين أعلى منه في المناطق الاستوائية.", answer: false },
+        { q: "9) الصحاري تتميز بانعدام النشاط التحللي تقريباً.", answer: true },
+        { q: "10) الشعاب المرجانية تعتمد على طحالب تكافلية للتمثيل الضوئي.", answer: true }
+    ];
+    const essays = [
+        { q: "1) حلل كيف يؤدي غياب المفترسات العلية إلى خلل في السلسلة الغذائية.", model: "يؤدي غيابها إلى زيادة أعداد الكائنات التي تتغذى عليها (الفرائس) بشكل غير طبيعي، مما يسبب استنزاف الموارد الغذائية (النباتات أو المستهلكات الأولى) وخلل في توازن النظام البيئي بأكمله." },
+        { q: "2) فسّر لماذا تسبب الأنواع الغازية تدهوراً كبيراً في الأنواع المحلية.", model: "لأنها تنافس الأنواع المحلية على الغذاء والمكان، وقد تفترسها، وتتكاثر بسرعة لعدم وجود أعداء طبيعيين لها في البيئة الجديدة، مما يؤدي إلى انقراض الأنواع المحلية." },
+        { q: "3) وضّح دور الأنواع الدالة في مراقبة صحة النظم البيئية.", model: "الأنواع الدالة هي كائنات حساسة للتغيرات البيئية (مثل التلوث)، فظهورها أو اختفاؤها أو تغير أعدادها يعطي مؤشراً مبكراً على تدهور أو تحسن صحة النظام البيئي." },
+        { q: "4) فسّر كيف يساهم اختلاف النيتش البيئي في تقليل التنافس بين الأنواع داخل النظام البيئي.", model: "اختلاف النيتش (الإطار البيئي) يعني أن كل نوع يستخدم مصادر مختلفة (غذاء مختلف، مكان مختلف، وقت نشاط مختلف)، مما يقلل من التنافس المباشر على نفس الموارد ويسمح بالتعايش." },
+        { q: "5) قارن بين دور الكائنات المحللة ودور الكائنات المنتجة داخل السلسلة الغذائية.", model: "الكائنات المنتجة (مثل النباتات) تصنع غذاءها بنفسها من مواد غير عضوية (التمثيل الضوئي) وتكون أساس السلسلة الغذائية. الكائنات المحللة (مثل البكتيريا والفطريات) تقوم بتحليل المواد العضوية الميتة وإعادة تدوير العناصر الغذائية إلى البيئة لتعود للاستخدام مرة أخرى." }
+    ];
+    function renderExam() {
+        const mcqContainer = document.getElementById('mcq-section');
+        mcqs.forEach((item, index) => {
+            let optionsHtml = '';
+            item.options.forEach((opt, i) => {
+                optionsHtml += '<label id="mcq-label-' + index + '-' + i + '"><input type="radio" name="mcq_' + index + '" value="' + i + '">' + opt + '</label>';
+            });
+            mcqContainer.innerHTML += '<div class="question" id="mcq-q-' + index + '"><div class="question-text">' + item.q + '</div><div class="options">' + optionsHtml + '</div><div class="feedback" id="mcq-feedback-' + index + '"></div></div>';
+        });
+        const tfContainer = document.getElementById('tf-section');
+        tfs.forEach((item, index) => {
+            tfContainer.innerHTML += '<div class="question" id="tf-q-' + index + '"><div class="question-text">' + item.q + '</div><div class="options true-false-options"><label id="tf-label-' + index + '-true"><input type="radio" name="tf_' + index + '" value="true"> صح (✓)</label><label id="tf-label-' + index + '-false"><input type="radio" name="tf_' + index + '" value="false"> خطأ (✗)</label></div><div class="feedback" id="tf-feedback-' + index + '"></div></div>';
+        });
+        const essayContainer = document.getElementById('essay-section');
+        essays.forEach((item, index) => {
+            essayContainer.innerHTML += '<div class="question" id="essay-q-' + index + '"><div class="question-text">' + item.q + '</div><textarea class="essay-answer" id="essay-input-' + index + '" placeholder="اكتب إجابتك هنا (اختياري)..."></textarea><div class="model-answer" id="essay-model-' + index + '"><strong>الإجابة النموذجية:</strong><br>' + item.model + '</div></div>';
+        });
+    }
+    function checkExam() {
+        let mcqPoints = 0; let tfPoints = 0;
+        mcqs.forEach((item, index) => {
+            const selected = document.querySelector('input[name="mcq_' + index + '"]:checked');
+            const feedback = document.getElementById('mcq-feedback-' + index);
+            feedback.style.display = 'block';
+            item.options.forEach((_, i) => { document.getElementById('mcq-label-' + index + '-' + i).classList.remove('correct-answer', 'wrong-answer'); });
+            document.getElementById('mcq-label-' + index + '-' + item.answer).classList.add('correct-answer');
+            if (selected) {
+                if (parseInt(selected.value) === item.answer) { mcqPoints += 2; feedback.innerHTML = "✅ إجابة صحيحة"; feedback.className = "feedback correct"; }
+                else { feedback.innerHTML = "❌ إجابة خاطئة. الإجابة الصحيحة هي: " + item.options[item.answer]; feedback.className = "feedback incorrect"; document.getElementById('mcq-label-' + index + '-' + selected.value).classList.add('wrong-answer'); }
+            } else { feedback.innerHTML = "⚠️ لم تقم بالإجابة. الإجابة الصحيحة هي: " + item.options[item.answer]; feedback.className = "feedback incorrect"; }
+        });
+        tfs.forEach((item, index) => {
+            const selected = document.querySelector('input[name="tf_' + index + '"]:checked');
+            const feedback = document.getElementById('tf-feedback-' + index);
+            feedback.style.display = 'block';
+            document.getElementById('tf-label-' + index + '-true').classList.remove('correct-answer', 'wrong-answer');
+            document.getElementById('tf-label-' + index + '-false').classList.remove('correct-answer', 'wrong-answer');
+            const correctLabel = item.answer ? 'tf-label-' + index + '-true' : 'tf-label-' + index + '-false';
+            document.getElementById(correctLabel).classList.add('correct-answer');
+            if (selected) {
+                const isCorrect = (selected.value === "true" && item.answer === true) || (selected.value === "false" && item.answer === false);
+                if (isCorrect) { tfPoints += 2; feedback.innerHTML = "✅ إجابة صحيحة"; feedback.className = "feedback correct"; }
+                else { feedback.innerHTML = "❌ إجابة خاطئة. الإجابة الصحيحة هي: " + (item.answer ? 'صح (✓)' : 'خطأ (✗)'); feedback.className = "feedback incorrect"; const wrongLabel = selected.value === "true" ? 'tf-label-' + index + '-true' : 'tf-label-' + index + '-false'; document.getElementById(wrongLabel).classList.add('wrong-answer'); }
+            } else { feedback.innerHTML = "⚠️ لم تقم بالإجابة. الإجابة الصحيحة هي: " + (item.answer ? 'صح (✓)' : 'خطأ (✗)'); feedback.className = "feedback incorrect"; }
+        });
+        essays.forEach((item, index) => {
+            document.getElementById('essay-input-' + index).style.display = 'block';
+            document.getElementById('essay-model-' + index).style.display = 'block';
+        });
+        const totalScore = mcqPoints + tfPoints;
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = 'درجتك في الأسئلة الموضوعية (MCQ + صح/خطأ): ' + totalScore + ' من 50<br><span style="font-size:0.7em; font-weight:normal;">(يُرجى مراجعة إجاباتك المقالية يدوياً بالأسفل، حيث تم تخصيص 20 درجة لها)</span>';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.onload = renderExam;
+<\/script>
+</body>
+</html>`);
+newWindow.document.close();
 }
 
 /* TYPING */
