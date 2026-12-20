@@ -427,7 +427,7 @@ padding-top:18px;
 </div>
 </div>
 
-<!-- ✅ الكارد الجديد: أحياء مائية -->
+<!-- ✅ الكارد الجديد: تالته جيو الترم الاول أحياء مائية -->
 <div class="card" onclick="openBank()">
 <div class="icon">🐟</div>
 <div class="card-title">أحياء مائية</div>
